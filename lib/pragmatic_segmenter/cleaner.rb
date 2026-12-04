@@ -64,7 +64,7 @@ module PragmaticSegmenter
 
     def replace_punctuation_in_brackets
       @text.dup.gsub!(/\[(?:[^\]])*\]/) do |match|
-        @text.gsub!(/#{Regexp.escape(match)}/, match.dup.gsub!(/\?/, '&ᓷ&')) if match.include?('?')
+        @text.gsub!(/#{Regexp.escape(match)}/) { match.gsub('?', '&ᓷ&') } if match.include?('?')
       end
     end
 
@@ -73,7 +73,7 @@ module PragmaticSegmenter
         unless URL_EMAIL_KEYWORDS.any? { |web| word =~ /#{web}/ }
           unless abbreviations.any? { |abbr| word =~ /#{abbr}/i }
             new_word = Rule.apply(word.dup, rule)
-            txt.gsub!(/#{Regexp.escape(word)}/, new_word)
+            txt.gsub!(/#{Regexp.escape(word)}/) { new_word }
           end
         end
       end
